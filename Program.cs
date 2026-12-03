@@ -152,6 +152,7 @@ namespace ConsoleAppDepenses
 
 
 
+                    case "0":
                     case null:
                         Console.WriteLine("Au revoir !");
                         return;
