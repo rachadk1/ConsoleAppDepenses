@@ -142,6 +142,10 @@ namespace ConsoleAppDepenses
                             break;
                         }
 
+                    case "6":
+                        MenuFiltrage(gestionnaire);
+                        break;
+
 
 
                     case null:
@@ -225,6 +229,117 @@ namespace ConsoleAppDepenses
             return new Depense(montant, categorie, date, description);
         }
 
+
+        static void MenuFiltrage(GestionnaireDepenses gestionnaire)
+        {
+            Console.WriteLine("\n===== FILTRER LES DEPENSES =====");
+            Console.WriteLine("1. Filtrer par categorie");
+            Console.WriteLine("2. Filtrer par periode");
+            Console.WriteLine("3. Filtrer par montant");
+            Console.WriteLine("0. Retour au menu principal");
+
+            Console.Write("Choix : ");
+            string? choix = Console.ReadLine();
+
+            switch (choix)
+            {
+                case "1":
+                    {
+                        Console.WriteLine("1. Alimentation");
+                        Console.WriteLine("2. Logement");
+                        Console.WriteLine("3. Transport");
+                        Console.WriteLine("4. Loisirs");
+                        Console.WriteLine("5. Autres");
+
+                        Console.Write("Categorie : ");
+
+                        if (int.TryParse(Console.ReadLine(), out int numero)
+                            && numero >= 1 && numero <= 5)
+                        {
+                            CategorieDepenses categorie =
+                                (CategorieDepenses)(numero - 1);
+
+                            AfficherResultats(
+                                gestionnaire.FiltrerParCategorie(categorie)
+                            );
+                        }
+                        else
+                        {
+                            Console.WriteLine("Categorie invalide.");
+                        }
+
+                        break;
+                    }
+
+                case "2":
+                    {
+                        Console.Write("Date de debut (jj/mm/aaaa) : ");
+
+                        bool debutValide = DateTime.TryParseExact(
+                            Console.ReadLine(), "dd/MM/yyyy",
+                            CultureInfo.InvariantCulture,
+                            DateTimeStyles.None, out DateTime debut
+                        );
+
+                        Console.Write("Date de fin (jj/mm/aaaa) : ");
+
+                        bool finValide = DateTime.TryParseExact(
+                            Console.ReadLine(), "dd/MM/yyyy",
+                            CultureInfo.InvariantCulture,
+                            DateTimeStyles.None, out DateTime fin
+                        );
+
+                        if (debutValide && finValide && debut <= fin)
+                        {
+                            AfficherResultats(
+                                gestionnaire.FiltrerParPeriode(debut, fin)
+                            );
+                        }
+                        else
+                        {
+                            Console.WriteLine("Periode invalide.");
+                        }
+
+                        break;
+                    }
+
+                case "3":
+                    {
+                        Console.Write("Montant minimum : ");
+                        bool minValide = double.TryParse(
+                            Console.ReadLine(), out double minimum
+                        );
+
+                        Console.Write("Montant maximum : ");
+                        bool maxValide = double.TryParse(
+                            Console.ReadLine(), out double maximum
+                        );
+
+                        if (minValide && maxValide
+                            && double.IsFinite(minimum)
+                            && double.IsFinite(maximum)
+                            && minimum >= 0 && maximum >= minimum)
+                        {
+                            AfficherResultats(
+                                gestionnaire.FiltrerParMontant(minimum, maximum)
+                            );
+                        }
+                        else
+                        {
+                            Console.WriteLine("Intervalle de montants invalide.");
+                        }
+
+                        break;
+                    }
+
+                case "0":
+                    break;
+
+                default:
+                    Console.WriteLine("Choix invalide.");
+                    break;
+            }
+        }
 
     }
 }
