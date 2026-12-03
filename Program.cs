@@ -206,10 +206,19 @@ namespace ConsoleAppDepenses
                             break;
                         }
 
+
                     case "0":
+                        if (SauvegarderDonnees(utilisateur, gestionnaire))
+                        {
+                            Console.WriteLine("Au revoir !");
+                            return;
+                        }
+                        break;
+
                     case null:
-                        Console.WriteLine("Au revoir !");
+                        SauvegarderDonnees(utilisateur, gestionnaire);
                         return;
+
 
                     default:
                         Console.WriteLine("Choix invalide.");
