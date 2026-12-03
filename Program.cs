@@ -141,6 +141,7 @@ namespace ConsoleAppDepenses
                             break;
                         }
 
+
                     case null:
                         Console.WriteLine("Au revoir !");
                         return;
