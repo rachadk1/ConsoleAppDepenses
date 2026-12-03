@@ -228,7 +228,18 @@ namespace ConsoleAppDepenses.Services
         }
 
 
+        public List<Depense> ObtenirToutesDepenses()
+        {
+            return depenses.ToList();
+        }
 
+
+        public void ChargerDepenses(List<Depense> nouvellesDepenses)
+        {
+            depenses = nouvellesDepenses.ToList();
+
+            VerifierBudget();
+        }
 
     }
 }
