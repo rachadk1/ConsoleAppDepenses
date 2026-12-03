@@ -52,6 +52,7 @@ namespace ConsoleAppDepenses
                 Console.WriteLine("5. Rechercher des depenses");
                 Console.WriteLine("6. Filtrer les depenses");
                 Console.WriteLine("7. Afficher le rapport general");
+                Console.WriteLine("8. Definir le budget maximal");
                 Console.WriteLine("0. Quitter l'application");
 
                 Console.Write("Choix : ");
@@ -152,7 +153,28 @@ namespace ConsoleAppDepenses
                         gestionnaire.AfficherRapport(utilisateur, Console.WriteLine);
                         break;
 
+                    case "8":
+                        {
+                            Console.WriteLine(
+                                $"Budget actuel : {gestionnaire.BudgetMaximal:F2} $"
+                            );
 
+                            Console.Write("Nouveau budget maximal : ");
+
+                            if (double.TryParse(Console.ReadLine(), out double budget)
+                                && budget > 0 && double.IsFinite(budget))
+                            {
+                                gestionnaire.BudgetMaximal = budget;
+
+                                Console.WriteLine("Budget modifie avec succes.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Budget invalide.");
+                            }
+
+                            break;
+                        }
 
                     case "0":
                     case null:
