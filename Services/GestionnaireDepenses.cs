@@ -1,15 +1,43 @@
+using ConsoleAppDepenses.Events;
+using ConsoleAppDepenses.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ConsoleAppDepenses.Models;
 
 namespace ConsoleAppDepenses.Services
 {
     public class GestionnaireDepenses
     {
         private List<Depense> depenses = new List<Depense>();
+
+        private double budgetMaximal = 2000;
+
+        public double BudgetMaximal
+        {
+            get
+            {
+                return budgetMaximal;
+            }
+
+            set
+            {
+                if (value <= 0 || !double.IsFinite(value))
+                {
+                    throw new ArgumentException(
+                        "Le budget doit etre positif et fini."
+                    );
+                }
+
+                budgetMaximal = value;
+                VerifierBudget();
+            }
+        }
+
+        public event EventHandler<BudgetDepasseEventArgs>? BudgetDepasse;
+
+
 
         public void AjouterDepense(Depense depense)
         {
@@ -172,6 +200,21 @@ namespace ConsoleAppDepenses.Services
 
             afficher("=========================================");
         }
+
+
+        private void VerifierBudget()
+        {
+            double total = CalculerTotal();
+
+            if (total > BudgetMaximal)
+            {
+                BudgetDepasse?.Invoke(
+                    this,
+                    new BudgetDepasseEventArgs(BudgetMaximal, total)
+                );
+            }
+        }
+
 
 
 
