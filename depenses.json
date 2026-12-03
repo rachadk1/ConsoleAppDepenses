@@ -1,0 +1,46 @@
+{
+  "Utilisateur": {
+    "Nom": "Dupont",
+    "Prenom": "Jean",
+    "Email": "jean@example.com"
+  },
+  "Budget": 5000,
+  "Depenses": [
+    {
+      "Montant": 65.5,
+      "Categorie": 2,
+      "Date": "2026-12-03T00:00:00-05:00",
+      "Description": "Carburant"
+    },
+    {
+      "Montant": 120,
+      "Categorie": 0,
+      "Date": "2026-12-03T00:00:00-05:00",
+      "Description": "Courses"
+    },
+    {
+      "Montant": 850,
+      "Categorie": 1,
+      "Date": "2026-12-03T00:00:00-05:00",
+      "Description": "Loyer"
+    },
+    {
+      "Montant": 234,
+      "Categorie": 0,
+      "Date": "2026-12-12T00:00:00",
+      "Description": "manger"
+    },
+    {
+      "Montant": 2345,
+      "Categorie": 1,
+      "Date": "2026-12-12T00:00:00",
+      "Description": "Achat Meuble"
+    },
+    {
+      "Montant": 125,
+      "Categorie": 3,
+      "Date": "2026-12-12T00:00:00",
+      "Description": "Shopping"
+    }
+  ]
+}
