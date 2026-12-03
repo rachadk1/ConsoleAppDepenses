@@ -14,34 +14,60 @@ namespace ConsoleAppDepenses
     {
         static void Main(string[] args)
         {
-            Utilisateur utilisateur = new Utilisateur(
-                "Rachad", "Kouakou", "rachad-k@youpmail.com"
-            );
 
-            GestionnaireDepenses gestionnaire =
-                new GestionnaireDepenses();
+            Utilisateur utilisateur;
+            GestionnaireDepenses gestionnaire = new GestionnaireDepenses();
 
-            gestionnaire.BudgetDepasse += utilisateur.RecevoirAlerteBudget;
+            try
+            {
+                DonneesApplication? donnees = ChargerDonnees();
 
-            // Dépenses de démonstration
-            gestionnaire.AjouterDepense(new Depense(
-                65.50, CategorieDepenses.Transport,
-                DateTime.Today, "Carburant"
-            ));
+                if (donnees != null)
+                {
+                    utilisateur = donnees.Utilisateur;
 
-            gestionnaire.AjouterDepense(new Depense(
-                250, CategorieDepenses.Alimentation,
-                DateTime.Today, "Courses"
-            ));
+                    gestionnaire.BudgetDepasse += utilisateur.RecevoirAlerteBudget;
 
-            gestionnaire.AjouterDepense(new Depense(
-                850, CategorieDepenses.Logement,
-                DateTime.Today, "Loyer"
-            ));
+                    gestionnaire.BudgetMaximal = donnees.Budget;
+                    gestionnaire.ChargerDepenses(donnees.Depenses);
+
+                    Console.WriteLine("Donnees chargees avec succes.");
+                }
+                else
+                {
+                    utilisateur = new Utilisateur(
+                        "Dupont", "Jean", "jean@example.com"
+                    );
+
+                    gestionnaire.BudgetDepasse += utilisateur.RecevoirAlerteBudget;
+
+                    // Depenses de demonstration du premier demarrage
+                    gestionnaire.AjouterDepense(new Depense(
+                        65.50, CategorieDepenses.Transport,
+                        DateTime.Today, "Carburant"
+                    ));
+
+                    gestionnaire.AjouterDepense(new Depense(
+                        120, CategorieDepenses.Alimentation,
+                        DateTime.Today, "Courses"
+                    ));
+
+                    gestionnaire.AjouterDepense(new Depense(
+                        850, CategorieDepenses.Logement,
+                        DateTime.Today, "Loyer"
+                    ));
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Erreur de chargement : " + ex.Message);
+                return;
+            }
 
             Console.WriteLine(
                 $"Utilisateur : {utilisateur.Prenom} {utilisateur.Nom}"
             );
+
 
 
             while (true)
@@ -375,9 +401,7 @@ namespace ConsoleAppDepenses
         }
 
 
-        static bool SauvegarderDonnees(
-            Utilisateur utilisateur,
-            GestionnaireDepenses gestionnaire)
+        static bool SauvegarderDonnees(Utilisateur utilisateur,GestionnaireDepenses gestionnaire)
         {
             try
             {
@@ -408,6 +432,22 @@ namespace ConsoleAppDepenses
                 return false;
             }
         }
+
+
+        static DonneesApplication? ChargerDonnees()
+        {
+            if (File.Exists("depenses.json"))
+            {
+                string contenu = File.ReadAllText("depenses.json");
+
+                return JsonSerializer.Deserialize<DonneesApplication>(
+                    contenu
+                ) ?? throw new Exception("Fichier JSON invalide.");
+            }
+
+            return null;
+        }
+
 
     }
 }
