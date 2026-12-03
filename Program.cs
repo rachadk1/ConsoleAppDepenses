@@ -206,6 +206,10 @@ namespace ConsoleAppDepenses
                             break;
                         }
 
+                    case "9":
+                        SauvegarderDonnees(utilisateur, gestionnaire);
+                        break;
+
 
                     case "0":
                         if (SauvegarderDonnees(utilisateur, gestionnaire))
