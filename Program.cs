@@ -1,9 +1,12 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using System.Globalization;
 using ConsoleAppDepenses.Models;
 using ConsoleAppDepenses.Services;
+using ConsoleAppDepenses.Persistence;
 
 namespace ConsoleAppDepenses
 {
@@ -53,6 +56,7 @@ namespace ConsoleAppDepenses
                 Console.WriteLine("6. Filtrer les depenses");
                 Console.WriteLine("7. Afficher le rapport general");
                 Console.WriteLine("8. Definir le budget maximal");
+                Console.WriteLine("9. Sauvegarder les donnees");
                 Console.WriteLine("0. Quitter l'application");
 
                 Console.Write("Choix : ");
@@ -367,6 +371,41 @@ namespace ConsoleAppDepenses
                 default:
                     Console.WriteLine("Choix invalide.");
                     break;
+            }
+        }
+
+
+        static bool SauvegarderDonnees(
+            Utilisateur utilisateur,
+            GestionnaireDepenses gestionnaire)
+        {
+            try
+            {
+                DonneesApplication donneesApplication =
+                    new DonneesApplication();
+
+                donneesApplication.Utilisateur = utilisateur;
+                donneesApplication.Budget = gestionnaire.BudgetMaximal;
+                donneesApplication.Depenses =
+                    gestionnaire.ObtenirToutesDepenses();
+
+                string json = JsonSerializer.Serialize(
+                    donneesApplication,
+                    new JsonSerializerOptions
+                    {
+                        WriteIndented = true
+                    }
+                );
+
+                File.WriteAllText("depenses.json", json);
+
+                Console.WriteLine("Donnees sauvegardees avec succes.");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Erreur de sauvegarde : " + ex.Message);
+                return false;
             }
         }
 
