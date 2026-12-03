@@ -146,6 +146,10 @@ namespace ConsoleAppDepenses
                         MenuFiltrage(gestionnaire);
                         break;
 
+                    case "7":
+                        gestionnaire.AfficherRapport(utilisateur, Console.WriteLine);
+                        break;
+
 
 
                     case null:
