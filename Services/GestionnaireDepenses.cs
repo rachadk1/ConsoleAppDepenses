@@ -61,5 +61,17 @@ namespace ConsoleAppDepenses.Services
             }
         }
 
+
+        public List<Depense> RechercherDepenses(string motCle)
+        {
+            Predicate<Depense> recherche = d =>
+                d.Description.Contains(
+                    motCle, StringComparison.OrdinalIgnoreCase
+                );
+
+            return depenses.FindAll(recherche);
+        }
+
+
     }
 }
