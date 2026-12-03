@@ -1,12 +1,9 @@
 using System;
-
 using System.Collections.Generic;
-
 using System.Linq;
-
 using System.Text;
-
 using System.Threading.Tasks;
+using ConsoleAppDepenses.Events;
 
 
 namespace ConsoleAppDepenses.Models
@@ -28,5 +25,30 @@ namespace ConsoleAppDepenses.Models
             Prenom = prenom;
             Email = email;
         }
+
+
+        public void RecevoirAlerteBudget(
+            object? sender, BudgetDepasseEventArgs e)
+        {
+            Console.WriteLine("\n=========================================");
+
+            Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine("ATTENTION !");
+            Console.WriteLine(
+                $"Le budget maximal de {e.BudgetMaximal:F2} $ a ete depasse."
+            );
+            Console.WriteLine(
+                $"Total des depenses : {e.TotalDepenses:F2} $"
+            );
+            Console.WriteLine(
+                $"Depassement : {e.MontantDepassement:F2} $"
+            );
+
+            Console.ResetColor();
+
+            Console.WriteLine("=========================================");
+        }
+
     }
 }
