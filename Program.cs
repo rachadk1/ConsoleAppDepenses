@@ -18,6 +18,8 @@ namespace ConsoleAppDepenses
             GestionnaireDepenses gestionnaire =
                 new GestionnaireDepenses();
 
+            gestionnaire.BudgetDepasse += utilisateur.RecevoirAlerteBudget;
+
             // Dépenses de démonstration
             gestionnaire.AjouterDepense(new Depense(
                 65.50, CategorieDepenses.Transport,
