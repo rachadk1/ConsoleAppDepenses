@@ -39,10 +39,14 @@ namespace ConsoleAppDepenses.Services
 
 
 
+
         public void AjouterDepense(Depense depense)
         {
             depenses.Add(depense);
+
+            VerifierBudget();
         }
+
 
 
         public bool SupprimerDepense(int numero)
@@ -57,16 +61,21 @@ namespace ConsoleAppDepenses.Services
         }
 
 
+
         public bool ModifierDepense(int numero, Depense nouvelleDepense)
         {
             if (numero >= 1 && numero <= depenses.Count)
             {
                 depenses[numero - 1] = nouvelleDepense;
+
+                VerifierBudget();
+
                 return true;
             }
 
             return false;
         }
+
 
 
         public void AfficherDepenses()
