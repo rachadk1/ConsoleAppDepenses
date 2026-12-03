@@ -36,7 +36,7 @@ namespace ConsoleAppDepenses
                 else
                 {
                     utilisateur = new Utilisateur(
-                        "Dupont", "Jean", "jean@example.com"
+                        "Rachad", "Kouakou", "rachad-k@ivoiremail.com"
                     );
 
                     gestionnaire.BudgetDepasse += utilisateur.RecevoirAlerteBudget;
