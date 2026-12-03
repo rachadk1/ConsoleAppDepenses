@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using ConsoleAppDepenses.Models;
 using ConsoleAppDepenses.Services;
@@ -40,14 +41,19 @@ namespace ConsoleAppDepenses
 
             while (true)
             {
+
                 Console.WriteLine("\n===== GESTION DES DEPENSES =====");
                 Console.WriteLine("1. Ajouter une depense");
                 Console.WriteLine("2. Modifier une depense");
                 Console.WriteLine("3. Supprimer une depense");
                 Console.WriteLine("4. Lister les depenses");
-                Console.WriteLine("5. Quitter l'application");
+                Console.WriteLine("5. Rechercher des depenses");
+                Console.WriteLine("6. Filtrer les depenses");
+                Console.WriteLine("7. Afficher le rapport general");
+                Console.WriteLine("0. Quitter l'application");
 
                 Console.Write("Choix : ");
+
                 string? choix = Console.ReadLine();
 
                 switch (choix)
@@ -122,7 +128,19 @@ namespace ConsoleAppDepenses
                         gestionnaire.AfficherDepenses();
                         break;
 
+
                     case "5":
+                        {
+                            Console.Write("Mot cle a rechercher : ");
+                            string motCle = Console.ReadLine() ?? "";
+
+                            List<Depense> resultats =
+                                gestionnaire.RechercherDepenses(motCle);
+
+                            AfficherResultats(resultats);
+                            break;
+                        }
+
                     case null:
                         Console.WriteLine("Au revoir !");
                         return;
@@ -133,6 +151,27 @@ namespace ConsoleAppDepenses
                 }
             }
 
+        }
+
+
+        static void AfficherResultats(List<Depense> resultats)
+        {
+            if (resultats.Count == 0)
+            {
+                Console.WriteLine("Aucune depense trouvee.");
+                return;
+            }
+
+            Console.WriteLine("\n===== RESULTATS =====");
+
+            foreach (Depense d in resultats)
+            {
+                Console.WriteLine($"{d.Date:dd/MM/yyyy} | " +
+                                  $"{d.Categorie} | {d.Montant:F2} $ | " +
+                                  $"{d.Description}");
+            }
+
+            Console.WriteLine($"Nombre de resultats : {resultats.Count}");
         }
 
 
