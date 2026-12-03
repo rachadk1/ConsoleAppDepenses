@@ -98,5 +98,82 @@ namespace ConsoleAppDepenses.Services
                 d.Montant <= maximum
             ).ToList();
         }
+
+
+        public double CalculerTotal()
+        {
+            return depenses.Sum(d => d.Montant);
+        }
+
+        public double CalculerMoyenne()
+        {
+            if (depenses.Count == 0)
+            {
+                return 0;
+            }
+
+            return depenses.Average(d => d.Montant);
+        }
+
+        public double CalculerMaximum()
+        {
+            if (depenses.Count == 0)
+            {
+                return 0;
+            }
+
+            return depenses.Max(d => d.Montant);
+        }
+
+        public int NombreDepenses()
+        {
+            return depenses.Count;
+        }
+
+
+        public Dictionary<CategorieDepenses, double> RepartitionParCategorie()
+        {
+            Dictionary<CategorieDepenses, double> repartition =
+                new Dictionary<CategorieDepenses, double>();
+
+            var groupes = depenses.GroupBy(d => d.Categorie);
+
+            foreach (var groupe in groupes)
+            {
+                repartition.Add(
+                    groupe.Key,
+                    groupe.Sum(d => d.Montant)
+                );
+            }
+
+            return repartition;
+        }
+
+
+        public void AfficherRapport(Utilisateur utilisateur,
+                                    Action<string> afficher)
+        {
+            afficher("\n=========================================");
+            afficher("          RAPPORT DES DEPENSES");
+            afficher("=========================================");
+
+            afficher($"Utilisateur : {utilisateur.Prenom} {utilisateur.Nom}");
+            afficher($"Nombre de depenses : {NombreDepenses()}");
+            afficher($"Montant total : {CalculerTotal():F2} $");
+            afficher($"Montant moyen : {CalculerMoyenne():F2} $");
+            afficher($"Depense maximale : {CalculerMaximum():F2} $");
+
+            afficher("\nRepartition par categorie");
+
+            foreach (var categorie in RepartitionParCategorie())
+            {
+                afficher($"{categorie.Key} : {categorie.Value:F2} $");
+            }
+
+            afficher("=========================================");
+        }
+
+
+
     }
 }
