@@ -195,6 +195,7 @@ namespace ConsoleAppDepenses.Services
             afficher("=========================================");
 
             afficher($"Utilisateur : {utilisateur.Prenom} {utilisateur.Nom}");
+            afficher($"Budget maximal : {BudgetMaximal:F2} $");
             afficher($"Nombre de depenses : {NombreDepenses()}");
             afficher($"Montant total : {CalculerTotal():F2} $");
             afficher($"Montant moyen : {CalculerMoyenne():F2} $");
@@ -206,6 +207,8 @@ namespace ConsoleAppDepenses.Services
             {
                 afficher($"{categorie.Key} : {categorie.Value:F2} $");
             }
+
+            afficher( $"\nBudget restant : {BudgetMaximal - CalculerTotal():F2} $");
 
             afficher("=========================================");
         }
