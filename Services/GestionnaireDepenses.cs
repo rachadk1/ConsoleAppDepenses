@@ -72,6 +72,31 @@ namespace ConsoleAppDepenses.Services
             return depenses.FindAll(recherche);
         }
 
+        public List<Depense> FiltrerParCategorie(
+        CategorieDepenses categorie)
+        {
+            Func<Depense, bool> filtre =
+                d => d.Categorie == categorie;
 
+            return depenses.Where(filtre).ToList();
+        }
+
+        public List<Depense> FiltrerParPeriode(
+        DateTime debut, DateTime fin)
+        {
+            return depenses.Where(d =>
+                d.Date.Date >= debut.Date &&
+                d.Date.Date <= fin.Date
+            ).ToList();
+        }
+
+        public List<Depense> FiltrerParMontant(
+        double minimum, double maximum)
+        {
+            return depenses.Where(d =>
+                d.Montant >= minimum &&
+                d.Montant <= maximum
+            ).ToList();
+        }
     }
 }
