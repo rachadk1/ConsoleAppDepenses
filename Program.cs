@@ -129,6 +129,7 @@ namespace ConsoleAppDepenses
                         break;
 
 
+
                     case "5":
                         {
                             Console.Write("Mot cle a rechercher : ");
@@ -140,6 +141,7 @@ namespace ConsoleAppDepenses
                             AfficherResultats(resultats);
                             break;
                         }
+
 
 
                     case null:
